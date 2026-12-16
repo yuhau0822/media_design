@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ベルルッティ・ノット | MEDIA DESIGN 2026</title>
+  <!-- Google Fonts: Inter (幾何学サンセリフ) & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       SWISS DESIGN TOKENS (STRICT 4-COLOR PALETTE ONLY)
+       ========================================================================== */
+    :root {
+      --brown: #6F5849;   /* Deep Warm Brown: メインテキスト、太線、ダーク背景 */
+      --taupe: #A78B71;   /* Muted Taupe: サブテキスト、メタラベル、1pxグリッド線 */
+      --gold:  #E5BF89;   /* Warm Sand Gold: アクセント、バッジ、ハイライト、ボタン */
+      --cream: #F6EBCE;   /* Warm Cream: ベース背景、ダーク背景上の文字 */
+
+      --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --grid-border: 1px solid var(--taupe);
+      --heavy-border: 2px solid var(--brown);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important; /* Swiss style: 角丸を完全排除 */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--cream);
+      color: var(--brown);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--brown);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Typography Utilities */
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      line-height: 1.2;
+    }
+
+    .tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    /* ==========================================================================
+       12-COLUMN MODULAR SWISS GRID SYSTEM
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: var(--grid-border);
+      border-right: var(--grid-border);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    /* ==========================================================================
+       1. TOP META BAR & STICKY HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--cream);
+      border-bottom: var(--heavy-border);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: stretch;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: var(--grid-border);
+      border-right: var(--grid-border);
+    }
+
+    .header-brand {
+      grid-column: span 4;
+      padding: 0.9rem 1.25rem;
+      border-right: var(--grid-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .header-brand-title {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    .header-nav {
+      grid-column: span 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-right: var(--grid-border);
+    }
+
+    .header-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-right: var(--grid-border);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .header-nav a:last-child {
+      border-right: none;
+    }
+
+    .header-nav a:hover,
+    .header-nav a:focus-visible {
+      background-color: var(--brown);
+      color: var(--cream);
+      outline: none;
+    }
+
+    .header-nav .nav-num {
+      font-size: 0.68rem;
+      color: var(--taupe);
+      margin-right: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-nav a:hover .nav-num {
+      color: var(--gold);
+    }
+
+    .header-author {
+      grid-column: span 3;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background-color: var(--gold);
+      color: var(--brown);
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION (ASYMMETRIC SWISS POSTER GRID)
+       ========================================================================== */
+    .hero-section {
+      border-bottom: var(--heavy-border);
+    }
+
+    .hero-left {
+      grid-column: span 7;
+      padding: 3.5rem 2.5rem 2.5rem;
+      border-right: var(--grid-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge {
+      background-color: var(--brown);
+      color: var(--cream);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-title-en {
+      font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+      word-break: break-word;
+    }
+
+    .hero-title-ja {
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--brown);
+      padding-bottom: 1.75rem;
+      border-bottom: var(--heavy-border);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-organizer {
+      max-width: 58ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-organizer-label {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--brown);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .hero-organizer p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--brown);
+    }
+
+    /* Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: var(--grid-border);
+      border-left: var(--grid-border);
+      margin-top: auto;
+    }
+
+    .spec-cell {
+      padding: 1rem 0.85rem;
+      border-right: var(--grid-border);
+      border-bottom: var(--grid-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .spec-cell.accent {
+      background-color: var(--gold);
+    }
+
+    .spec-cell.accent .meta-label {
+      color: var(--brown);
+    }
+
+    .spec-value {
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--brown);
+    }
+
+    /* Hero Right: Swiss Poster Diagram */
+    .hero-right {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--cream);
+    }
+
+    .hero-visual-header {
+      padding: 0.85rem 1.5rem;
+      border-bottom: var(--grid-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-visual-stage {
+      flex: 1;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      position: relative;
+      background-image:
+        linear-gradient(to right, rgba(167, 139, 113, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(167, 139, 113, 0.2) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .hero-img-frame {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 4 / 3;
+      background-color: var(--cream);
+      border: var(--grid-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diagram-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.75rem;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-visual-footer {
+      padding: 1rem 1.5rem;
+      border-top: var(--grid-border);
+      background-color: var(--brown);
+      color: var(--cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-visual-footer .gold-text {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       SECTION STRUCTURE (LEFT INDEX RAIL + RIGHT CONTENT)
+       ========================================================================== */
+    .swiss-section {
+      border-bottom: var(--heavy-border);
+    }
+
+    .section-rail {
+      grid-column: span 3;
+      padding: 3rem 2rem;
+      border-right: var(--grid-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .section-num {
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--brown);
+      margin-bottom: 1rem;
+    }
+
+    .section-title-en {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title-ja {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--brown);
+      padding-bottom: 1.25rem;
+      border-bottom: var(--heavy-border);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--brown);
+    }
+
+    .section-body {
+      grid-column: span 9;
+    }
+
+    /* ==========================================================================
+       3. SECTION 01 — OVERVIEW & PREPARATION
+       ========================================================================== */
+    .sub-block {
+      padding: 2.5rem;
+      border-bottom: var(--grid-border);
+    }
+
+    .sub-block:last-child {
+      border-bottom: none;
+    }
+
+    .sub-block-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: var(--grid-border);
+    }
+
+    .sub-block-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    /* Comparison Table */
+    .swiss-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: var(--heavy-border);
+      font-size: 0.9rem;
+    }
+
+    .swiss-table th,
+    .swiss-table td {
+      padding: 0.95rem 1.1rem;
+      text-align: left;
+      border: var(--grid-border);
+      vertical-align: top;
+    }
+
+    .swiss-table thead th {
+      background-color: var(--brown);
+      color: var(--cream);
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+    }
+
+    .swiss-table thead th.col-highlight {
+      background-color: var(--gold);
+      color: var(--brown);
+    }
+
+    .swiss-table tbody th {
+      background-color: var(--cream);
+      font-weight: 700;
+      width: 24%;
+    }
+
+    .swiss-table tbody td.col-highlight {
+      background-color: rgba(229, 191, 137, 0.28);
+      font-weight: 700;
+    }
+
+    /* Preparation Cards */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: var(--grid-border);
+      border-left: var(--grid-border);
+    }
+
+    .prep-card {
+      padding: 1.5rem;
+      border-right: var(--grid-border);
+      border-bottom: var(--grid-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .prep-num {
+      display: inline-block;
+      width: fit-content;
+      background-color: var(--gold);
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .prep-card h4 {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .prep-card p {
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    /* Phase Overview Diagram */
+    .phase-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: var(--heavy-border);
+    }
+
+    .phase-item {
+      padding: 1.35rem 1.25rem;
+      border-right: var(--grid-border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .phase-item:last-child {
+      border-right: none;
+      background-color: var(--gold);
+    }
+
+    .phase-step {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--taupe);
+      text-transform: uppercase;
+    }
+
+    .phase-item:last-child .phase-step {
+      color: var(--brown);
+    }
+
+    .phase-title {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .phase-desc {
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       4. SECTION 02 — VIDEO SECTION (INVERTED DARK SWISS BLOCK)
+       ========================================================================== */
+    .video-section {
+      background-color: var(--brown);
+      color: var(--cream);
+      border-bottom: var(--heavy-border);
+    }
+
+    .video-section .section-rail {
+      border-right: 1px solid var(--taupe);
+    }
+
+    .video-section .section-num {
+      color: var(--gold);
+    }
+
+    .video-section .section-title-en {
+      color: var(--gold);
+    }
+
+    .video-section .section-title-ja {
+      color: var(--cream);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .video-section .section-desc {
+      color: var(--cream);
+    }
+
+    .video-workspace {
+      padding: 2.5rem;
+    }
+
+    /* Side-by-side layout optimized for 9:16 Vertical Shorts Video */
+    .video-shorts-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .video-player-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .video-frame-vertical {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border: 2px solid var(--gold);
+      background-color: var(--brown);
+      overflow: hidden;
+    }
+
+    .video-frame-vertical iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .video-external-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background-color: var(--gold);
+      color: var(--brown);
+      border: 2px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .video-external-link:hover {
+      background-color: var(--cream);
+      border-color: var(--cream);
+      color: var(--brown);
+    }
+
+    /* Chapters & Practice Guide Stack */
+    .video-meta-stack {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--taupe);
+    }
+
+    .chapter-box {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .chapter-box h3,
+    .guide-box h3 {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--taupe);
+    }
+
+    .chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chapter-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(167, 139, 113, 0.4);
+      font-size: 0.88rem;
+      align-items: baseline;
+    }
+
+    .chapter-item:last-child {
+      border-bottom: none;
+    }
+
+    .chapter-time {
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guide-box {
+      padding: 1.5rem;
+      background-color: rgba(246, 235, 206, 0.06);
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .guide-list li {
+      padding-left: 1rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    /* ==========================================================================
+       5. SECTION 03 — STEP-BY-STEP VISUAL GUIDE (9 STEPS)
+       ========================================================================== */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      border-bottom: var(--heavy-border);
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+    }
+
+    .step-visual-col {
+      padding: 2rem;
+      border-right: var(--grid-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--cream);
+      position: relative;
+    }
+
+    .step-figure-label {
+      position: absolute;
+      top: 0.85rem;
+      left: 1rem;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--taupe);
+      text-transform: uppercase;
+    }
+
+    .step-svg-wrap {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--grid-border);
+      background-color: var(--cream);
+      overflow: hidden;
+    }
+
+    .step-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .step-main-text {
+      padding: 2rem 2.25rem 1.75rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: var(--grid-border);
+    }
+
+    .step-big-num {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--brown);
+      background-color: var(--gold);
+      padding: 0.25rem 0.6rem;
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .step-desc {
+      font-size: 0.94rem;
+      line-height: 1.85;
+      color: var(--brown);
+    }
+
+    /* Success Cue Band */
+    .step-cue {
+      background-color: var(--gold);
+      color: var(--brown);
+      padding: 0.9rem 2.25rem;
+      border-top: var(--grid-border);
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .step-cue-tag {
+      background-color: var(--brown);
+      color: var(--cream);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      padding: 0.15rem 0.5rem;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       6. SECTION 04 — TROUBLESHOOTING & INTERACTIVE CHECKLIST
+       ========================================================================== */
+    .ngok-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: var(--heavy-border);
+    }
+
+    .ngok-col {
+      padding: 1.75rem;
+    }
+
+    .ngok-col.ng {
+      border-right: var(--heavy-border);
+      background-color: var(--cream);
+    }
+
+    .ngok-col.ok {
+      background-color: rgba(229, 191, 137, 0.24);
+    }
+
+    .ngok-badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      margin-bottom: 1.15rem;
+      text-transform: uppercase;
+    }
+
+    .ngok-col.ng .ngok-badge {
+      background-color: var(--brown);
+      color: var(--cream);
+    }
+
+    .ngok-col.ok .ngok-badge {
+      background-color: var(--gold);
+      color: var(--brown);
+      border: 1px solid var(--brown);
+    }
+
+    .ngok-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .ngok-list li {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    .ngok-col.ng .ngok-list li::before {
+      content: "×";
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+      color: var(--taupe);
+    }
+
+    .ngok-col.ok .ngok-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+      color: var(--brown);
+    }
+
+    /* Interactive Checklist */
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .progress-readout {
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--brown);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border: var(--heavy-border);
+      background-color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--grid-border);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: var(--grid-border);
+      border-left: var(--grid-border);
+      border-right: var(--grid-border);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .check-row:hover {
+      background-color: rgba(229, 191, 137, 0.22);
+    }
+
+    .check-row.checked {
+      background-color: var(--gold);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--brown);
+      background-color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .check-row.checked .check-box {
+      background-color: var(--brown);
+      color: var(--cream);
+    }
+
+    .check-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .checklist-complete-banner {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background-color: var(--brown);
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .checklist-complete-banner.visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       7. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--cream);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: var(--grid-border);
+      border-right: var(--grid-border);
+    }
+
+    .footer-info {
+      grid-column: span 8;
+      padding: 2rem 2.5rem;
+      border-right: var(--grid-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .footer-top-btn {
+      grid-column: span 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background-color: var(--brown);
+      color: var(--cream);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .footer-top-btn:hover {
+      background-color: var(--gold);
+      color: var(--brown);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .header-brand { grid-column: span 6; }
+      .header-author { grid-column: span 6; }
+      .header-nav {
+        grid-column: span 12;
+        order: 3;
+        border-right: none;
+        border-top: var(--grid-border);
+      }
+      .hero-left { grid-column: span 12; border-right: none; border-bottom: var(--grid-border); }
+      .hero-right { grid-column: span 12; }
+      .section-rail { grid-column: span 12; border-right: none; border-bottom: var(--grid-border); padding: 2rem 1.5rem; }
+      .section-body { grid-column: span 12; }
+      .video-shorts-layout { grid-template-columns: 1fr; }
+      .video-player-col { max-width: 340px; width: 100%; }
+      .step-row { grid-template-columns: 1fr; }
+      .step-visual-col { border-right: none; border-bottom: var(--grid-border); }
+      .phase-flow { grid-template-columns: repeat(2, 1fr); }
+      .phase-item:nth-child(2) { border-right: none; }
+      .phase-item:nth-child(1), .phase-item:nth-child(2) { border-bottom: var(--grid-border); }
+    }
+
+    @media (max-width: 680px) {
+      .header-brand, .header-author { grid-column: span 12; border-right: none; justify-content: flex-start; }
+      .header-brand { border-bottom: var(--grid-border); }
+      .header-nav { grid-template-columns: repeat(2, 1fr); }
+      .header-nav a:nth-child(2) { border-right: none; }
+      .header-nav a:nth-child(1), .header-nav a:nth-child(2) { border-bottom: var(--grid-border); }
+      .hero-left { padding: 2rem 1.25rem; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .spec-cell:last-child { grid-column: span 2; }
+      .sub-block { padding: 1.5rem 1.25rem; }
+      .prep-grid { grid-template-columns: 1fr; }
+      .phase-flow { grid-template-columns: 1fr; }
+      .phase-item { border-right: none; border-bottom: var(--grid-border); }
+      .phase-item:last-child { border-bottom: none; }
+      .video-workspace { padding: 1.5rem 1.25rem; }
+      .step-main-text { padding: 1.5rem 1.25rem; }
+      .step-cue { padding: 0.85rem 1.25rem; flex-direction: column; gap: 0.4rem; }
+      .ngok-grid { grid-template-columns: 1fr; }
+      .ngok-col.ng { border-right: none; border-bottom: var(--heavy-border); }
+      .footer-info, .footer-top-btn { grid-column: span 12; border-right: none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ======================================================================
+       1. TOP META BAR & STICKY HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-brand-title">MEDIA DESIGN 2026 / INSTRUCTIONAL MANUAL</span>
+      </div>
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a href="#sec-overview"><span class="nav-num">01</span>概要</a>
+        <a href="#sec-video"><span class="nav-num">02</span>映像解説</a>
+        <a href="#sec-steps"><span class="nav-num">03</span>図解手順</a>
+        <a href="#sec-check"><span class="nav-num">04</span>コツ・確認</a>
+      </nav>
+      <div class="header-author tabular-num">
+        THEME F / 25C3089 原口由
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ====================================================================
+         2. HERO SECTION (ASYMMETRIC SWISS GRID)
+         ==================================================================== -->
+    <section class="hero-section grid-12">
+      <div class="hero-left">
+        <div>
+          <div class="hero-kicker">
+            <span class="hero-badge">THEME F</span>
+            <span class="meta-label">INSTRUCTIONAL DESIGN / STEP-BY-STEP GUIDE</span>
+          </div>
+          <h1 class="hero-title-en">BERLUTI KNOT</h1>
+          <p class="hero-title-ja">ベルルッティ・ノット — ほどけにくい革靴の結び方</p>
+
+          <!-- 先行オーガナイザー（Advance Organizer） -->
+          <div class="hero-organizer">
+            <span class="hero-organizer-label">ADVANCE ORGANIZER / なぜこの結び方を学ぶのか</span>
+            <p>
+              革靴の丸紐は滑りやすく、歩行中に何度もほどけてしまいがちです。フランスの名門靴ブランドに由来する「ベルルッティ・ノット」を習得すると、結び目が水平に美しく整い、一日中歩いてもほどけにくくなります。朝の玄関先でも約30秒で実践できる、一生ものの基本技術です。
+            </p>
+          </div>
+        </div>
+
+        <!-- スペック一覧グリッド -->
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <span class="meta-label">DIFFICULTY</span>
+            <span class="spec-value">★★☆ 初中級</span>
+          </div>
+          <div class="spec-cell">
+            <span class="meta-label">EST. TIME</span>
+            <span class="spec-value tabular-num">約 30秒</span>
+          </div>
+          <div class="spec-cell">
+            <span class="meta-label">VIDEO LENGTH</span>
+            <span class="spec-value tabular-num">00:33</span>
+          </div>
+          <div class="spec-cell accent">
+            <span class="meta-label">TARGET LIMIT (3×)</span>
+            <span class="spec-value tabular-num">01:39</span>
+          </div>
+          <div class="spec-cell">
+            <span class="meta-label">PREREQUISITE</span>
+            <span class="spec-value">蝶結び経験者</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Two-Tone Shoelace Completion Diagram -->
+      <div class="hero-right">
+        <div class="hero-visual-header">
+          <span class="meta-label">FIG 00 / GOAL IMAGE</span>
+          <span class="meta-label tabular-num">HORIZONTAL ALIGNMENT</span>
+        </div>
+        <div class="hero-visual-stage">
+          <div class="hero-img-frame">
+            <img src="スクリーンショット 2026-12-16 14.34.34.png" alt="ベルルッティ・ノット完成イメージ図解" class="diagram-img">
+          </div>
+        </div>
+        <div class="hero-visual-footer">
+          <span>完成目標：輪っかと紐先が水平に整った結び目</span>
+          <span class="gold-text">GOAL STATE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. SECTION 01 — OVERVIEW & PREPARATION (TEXT)
+         ==================================================================== -->
+    <section class="swiss-section grid-12" id="sec-overview">
+      <aside class="section-rail">
+        <div class="section-num tabular-num">01</div>
+        <div class="section-title-en">OVERVIEW &amp; PREPARATION</div>
+        <h2 class="section-title-ja">概要と準備</h2>
+        <p class="section-desc">
+          まずは通常のやり方との違いと、作業を始める前に整えておくべき準備物を確認します。全体像を把握してから映像を見ると理解が格段に早まります。
+        </p>
+      </aside>
+
+      <div class="section-body">
+        <!-- 1-A: Comparison Table -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3 class="sub-block-title">通常のやり方との違い</h3>
+            <span class="meta-label">COMPARISON MATRIX</span>
+          </div>
+          <table class="swiss-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>通常の蝶結び</th>
+                <th class="col-highlight">ベルルッティ・ノット（本手法）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>ほどけにくさ</th>
+                <td>丸紐やロウ引き紐だと歩行中に緩みやすい</td>
+                <td class="col-highlight">土台と輪の2箇所を二重にくぐらせる構造により、摩擦が増えて極めてほどけにくい</td>
+              </tr>
+              <tr>
+                <th>見た目の美しさ</th>
+                <td>縦向き（縦結び）になりやすく不格好になりがち</td>
+                <td class="col-highlight">常に横一文字（水平）に揃い、革靴やスニーカーの甲に美しく収まる</td>
+              </tr>
+              <tr>
+                <th>解くときの簡単さ</th>
+                <td>端を引くだけで簡単に解ける</td>
+                <td class="col-highlight">頑丈でありながら、両端の紐先を引けばスムーズに解ける</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1-B: Preparation Cards -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3 class="sub-block-title">始める前に用意するもの・確認事項</h3>
+            <span class="meta-label">PREPARATION</span>
+          </div>
+          <div class="prep-grid">
+            <div class="prep-card">
+              <span class="prep-num">ITEM 01</span>
+              <h4>紐付きの靴（革靴・スニーカー）</h4>
+              <p>最初は履いた状態よりも、床や机に靴を置いて真上から見ると紐の上下関係が把握しやすくなります。</p>
+            </div>
+            <div class="prep-card">
+              <span class="prep-num">ITEM 02</span>
+              <h4>左右均等に揃えた靴紐</h4>
+              <p>通常より1回多く輪を通すため、最初に左右の紐の長さを均等に左右へ伸ばしてからスタートしてください。</p>
+            </div>
+            <div class="prep-card">
+              <span class="prep-num">ITEM 03</span>
+              <h4>真上からの視認環境</h4>
+              <p>解説映像と同じ一人称視点（真上アングル）で手元を確認しながら進めると、左右を迷わず真似できます。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-C: 4-Phase Overview Diagram -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3 class="sub-block-title">全体の流れ（4フェーズ俯瞰）</h3>
+            <span class="meta-label">PROCESS FLOW</span>
+          </div>
+          <div class="phase-flow">
+            <div class="phase-item">
+              <span class="phase-step">PHASE 01</span>
+              <div class="phase-title">土台の二重結び</div>
+              <p class="phase-desc">紐を交差させて2回くぐらせ、左右に引いて緩まない土台を作る。</p>
+            </div>
+            <div class="phase-item">
+              <span class="phase-step">PHASE 02</span>
+              <div class="phase-title">輪の形成と巻きつけ</div>
+              <p class="phase-desc">左で輪っかを作り、右の紐をぐるっと1周巻きつける。</p>
+            </div>
+            <div class="phase-item">
+              <span class="phase-step">PHASE 03</span>
+              <div class="phase-title">隙間を残して2回通す</div>
+              <p class="phase-desc">1回目は締めず真ん中の輪を緩く残し、右の輪をもう1回通す。</p>
+            </div>
+            <div class="phase-item">
+              <span class="phase-step">PHASE 04</span>
+              <div class="phase-title">水平に締め上げ</div>
+              <p class="phase-desc">左右の輪を横に引き、輪っかと紐先の形を水平に整えて完成。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. SECTION 02 — VIDEO EXPLANATION (INVERTED DARK SWISS BLOCK)
+         ==================================================================== -->
+    <section class="video-section grid-12" id="sec-video">
+      <aside class="section-rail">
+        <div class="section-num tabular-num">02</div>
+        <div class="section-title-en">VIDEO DEMONSTRATION</div>
+        <h2 class="section-title-ja">映像での解説</h2>
+        <p class="section-desc">
+          一人称の真上アングルで撮影した実演映像（00:33）です。一度通して全体を見たあと、2回目は「00:10 真ん中の輪を緩く残す」場面で一時停止しながら手を動かしてみてください。
+        </p>
+      </aside>
+
+      <div class="section-body video-workspace">
+        <div class="video-shorts-layout">
+          <!-- Vertical 9:16 YouTube Shorts Player -->
+          <div class="video-player-col">
+            <div class="video-frame-vertical">
+              <iframe
+                src="https://www.youtube.com/embed/MWP733P_KLM?rel=0"
+                title="ベルルッティ・ノットの結び方（実演動画）"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <a href="https://youtube.com/shorts/MWP733P_KLM" target="_blank" rel="noopener noreferrer" class="video-external-link">
+              <span>YouTubeで直接開く</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Chapters & Practice Guide -->
+          <div class="video-meta-stack">
+            <div class="chapter-box">
+              <h3>CHAPTERS / タイムスタンプ（全 00:33）</h3>
+              <ul class="chapter-list">
+                <li class="chapter-item">
+                  <span class="chapter-time">00:00</span>
+                  <span>ベルルッティ・ノットの結び方（左右の紐を伸ばした開始状態）</span>
+                </li>
+                <li class="chapter-item">
+                  <span class="chapter-time">00:02</span>
+                  <span>STEP 01–03：紐を交差させ、2回くぐらせて左右に引いて締める</span>
+                </li>
+                <li class="chapter-item">
+                  <span class="chapter-time">00:06</span>
+                  <span>STEP 04–07：輪を作りもう一方を巻きつけ、真ん中の輪を緩く残す</span>
+                </li>
+                <li class="chapter-item">
+                  <span class="chapter-time">00:13</span>
+                  <span>STEP 08–09：右の輪っかを真ん中の隙間にもう1回通し、横に締める</span>
+                </li>
+                <li class="chapter-item">
+                  <span class="chapter-time">00:22</span>
+                  <span>STEP 10：輪っかと紐先の形を水平に整えて完成（00:30 完成）</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="guide-box">
+              <h3>PRACTICE GUIDE / 視聴しながら実践するコツ</h3>
+              <ul class="guide-list">
+                <li><strong>一人称の真上アングル：</strong>靴を履いたときと同じ真上からの視点で撮影しているため、映像の左右の手の動きを鏡合わせにせずそのまま真似できます。</li>
+                <li><strong>テロップ連動確認：</strong>画面上部の手順テロップと、下の「03 図解手順（STEP 01〜10）」が一対一で対応しているため、無音環境でも正確に理解できます。</li>
+                <li><strong>一時停止のポイント：</strong>00:10付近の「ここでは締めず、真ん中の輪を緩く残します」で一時停止すると、2回目の輪通しが失敗しません。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. SECTION 03 — STEP-BY-STEP VISUAL GUIDE (10 STEPS)
+         ==================================================================== -->
+    <section class="swiss-section grid-12" id="sec-steps">
+      <aside class="section-rail">
+        <div class="section-num tabular-num">03</div>
+        <div class="section-title-en">VISUAL STEP-BY-STEP</div>
+        <h2 class="section-title-ja">図解による手順</h2>
+        <p class="section-desc">
+          黒い革靴では見えにくい紐の重なりと通す方向を、濃茶（左紐）と生成色（右紐）の2色イラストで全10工程に分解しています。各ステップの「成功の合図」を目安に進めてください。
+        </p>
+      </aside>
+
+      <div class="section-body steps-container">
+
+        <!-- STEP 01 / FIG 01 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 01 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.33.28.png" alt="STEP 01 紐を1回交差させる図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">01</span>
+                <h3 class="step-title">紐を1回交差させる</h3>
+              </div>
+              <p class="step-desc">
+                左右の紐を中央で交差させ、片方を上から下へ1回くぐらせます。通常の蝶結びの最初のひと結びと同じスタートです。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>左右の紐が中央で1回交差していればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 02 / FIG 02 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 02 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.33.46.png" alt="STEP 02 同じ方向にもう1回くぐらせる図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">02</span>
+                <h3 class="step-title">同じ方向にもう1回くぐらせる（計2回）</h3>
+              </div>
+              <p class="step-desc">
+                通常のひと結びで終わらず、同じ方向にもう1回紐をくぐらせて二重にします。ここで2回絡めることが、歩行中に土台が緩まない最大のポイントになります。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>交差部分に紐が2回絡んでいればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 03 / FIG 03 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 03 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.33.51.png" alt="STEP 03 左右に引いて土台をしっかり締める図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">03</span>
+                <h3 class="step-title">左右に引いて土台をしっかり締める</h3>
+              </div>
+              <p class="step-desc">
+                両端を左右に引き、2回くぐらせた土台を靴の甲にしっかり密着させます。二重の摩擦によって、指を離しても紐が戻らずピタッと固定されます。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>指を離しても土台が緩まず固定されていればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 04 / FIG 04 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 04 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.00.png" alt="STEP 04 片側の紐で輪っかを作る図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">04</span>
+                <h3 class="step-title">片側の紐で輪っかを作る</h3>
+              </div>
+              <p class="step-desc">
+                片側の紐を折り曲げて、縦方向の輪っか（ループ）を1つ作ります。結び目の根元を指で軽く押さえながら輪の形をキープします。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>きれいな輪っかが1つできていればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 05 / FIG 05 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 05 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.13.png" alt="STEP 05 もう一方の紐を輪の裏側へ回す図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">05</span>
+                <h3 class="step-title">もう一方の紐を輪の裏側へ回す</h3>
+              </div>
+              <p class="step-desc">
+                もう一方の紐を持ち上げ、作った輪っかの裏側を通るように斜め上方向へ回していきます。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>もう一方の紐が輪の裏側へ交差して回っていればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 06 / FIG 06 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 06 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.16.png" alt="STEP 06 輪の根元にぐるっと1周巻きつける図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">06</span>
+                <h3 class="step-title">輪の根元にぐるっと1周巻きつける</h3>
+              </div>
+              <p class="step-desc">
+                そのまま輪っかの根元をぐるっと1周巻きつけます。巻きつけた際に中央にできる「隙間（輪）」が次の工程の通り道になります。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>巻きつけた紐が輪の周囲を囲み、中央に隙間ができていればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 07 / FIG 07 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 07 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.19.png" alt="STEP 07 通常の蝶結びのように通し、真ん中の輪を緩く残す図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">07</span>
+                <h3 class="step-title">通常の蝶結びのように通し、真ん中の輪を緩く残す</h3>
+              </div>
+              <p class="step-desc">
+                通常の蝶結びと同じ要領で紐を折り曲げて輪を通します。ただし<strong>ここではまだ引き締めず</strong>、次の輪をもう1回通すための「真ん中の隙間（輪）」を緩く残しておきます。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>中央に次の輪を通すための隙間が緩く残っていればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 08 / FIG 08 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 08 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.25.png" alt="STEP 08 右の輪っかを真ん中の隙間にもう1回通す図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">08</span>
+                <h3 class="step-title">右の輪っかを真ん中の隙間にもう1回通す</h3>
+              </div>
+              <p class="step-desc">
+                緩く残しておいた真ん中の隙間に、右側の輪っかを同じ方向からもう1回くぐらせます（計2回通し）。これがベルルッティ・ノット特有のロック構造です。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>右の輪っかが中央の隙間を2回くぐっていればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 09 / FIG 09 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 09 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.29.png" alt="STEP 09 左右の輪っかを横に引いてしっかり締める図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">09</span>
+                <h3 class="step-title">左右の輪っかを横に引いてしっかり締める</h3>
+              </div>
+              <p class="step-desc">
+                2回通した状態で左右の輪っかを持ち、<strong>真横方向</strong>へ均等に引き締めます。上下ではなく真横に引くことで、二重の結び目が潰れずに美しく締まります。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>結び目の中心が二重の帯になって締まればOK</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 10 / FIG 10 -->
+        <article class="step-row">
+          <div class="step-visual-col">
+            <span class="step-figure-label">FIG 10 / DIAGRAM</span>
+            <div class="step-svg-wrap">
+              <img src="スクリーンショット 2026-12-16 14.34.34.png" alt="STEP 10 輪っかと紐先の形を水平に整えて完成図解" class="diagram-img">
+            </div>
+          </div>
+          <div class="step-content-col">
+            <div class="step-main-text">
+              <div class="step-header">
+                <span class="step-big-num tabular-num">10</span>
+                <h3 class="step-title">輪っかと紐先の形を水平に整えて完成</h3>
+              </div>
+              <p class="step-desc">
+                結び目が横一文字になるよう、左右の輪っかの大きさと紐先の角度を水平に整えて完成です。ほどけにくいベルルッティ・ノットの完成です。
+              </p>
+            </div>
+            <div class="step-cue">
+              <span class="step-cue-tag">成功の合図</span>
+              <span>結び目が水平に揃い、強く歩いてもほどけなければ完成</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. SECTION 04 — TROUBLESHOOTING & INTERACTIVE CHECKLIST
+         ==================================================================== -->
+    <section class="swiss-section grid-12" id="sec-check">
+      <aside class="section-rail">
+        <div class="section-num tabular-num">04</div>
+        <div class="section-title-en">TIPS &amp; VERIFICATION</div>
+        <h2 class="section-title-ja">コツ・完成確認</h2>
+        <p class="section-desc">
+          初心者がつまずきやすいポイントをNG/OKで対比しています。最後にチェックリストを使って、正しく完成したかを確認しましょう。
+        </p>
+      </aside>
+
+      <div class="section-body">
+        <!-- NG vs OK -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3 class="sub-block-title">よくある失敗（NG）と正しいやり方（OK）</h3>
+            <span class="meta-label">TROUBLESHOOTING</span>
+          </div>
+          <div class="ngok-grid">
+            <div class="ngok-col ng">
+              <span class="ngok-badge">NG / よくある失敗</span>
+              <ul class="ngok-list">
+                <li>STEP 07（1回目の輪通し）で強く締めてしまい、2回目の輪を通す隙間がなくなる。</li>
+                <li>STEP 01〜02の土台が1回だけで、輪を作る途中で靴の甲が緩んでしまう。</li>
+                <li>STEP 09で上下（縦方向）に引っ張ってしまい、結び目が縦結びになる。</li>
+              </ul>
+            </div>
+            <div class="ngok-col ok">
+              <span class="ngok-badge">OK / 正しいポイント</span>
+              <ul class="ngok-list">
+                <li>1回目の輪通し後は指1本分ほどの<strong>真ん中の輪を緩く残し</strong>、2回目を通してから締める。</li>
+                <li>最初の土台は必ず<strong>2回くぐらせて</strong>から左右に引き、指を離しても緩まない状態にする。</li>
+                <li>仕上げは必ず左右の輪っかを<strong>真横（水平方向）</strong>へ均等に引き締める。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Checklist -->
+        <div class="sub-block">
+          <div class="checklist-header">
+            <div>
+              <span class="meta-label">SELF-CHECK / COMPLETION RATE</span>
+              <h3 class="sub-block-title" style="margin-top:0.25rem;">完成チェックリスト</h3>
+            </div>
+            <div class="progress-readout tabular-num" id="checklist-percent">0%</div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+            <div class="progress-fill" id="checklist-progress-fill"></div>
+          </div>
+          <div class="checklist-items" id="checklist-items">
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <span class="check-box"></span>
+              <span class="check-text">STEP 01–03：土台のひと結びを2回くぐらせてしっかり締められた</span>
+            </div>
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <span class="check-box"></span>
+              <span class="check-text">STEP 07：1回目の輪通し後に締めず、真ん中の輪を緩く残せた</span>
+            </div>
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <span class="check-box"></span>
+              <span class="check-text">STEP 08–09：右の輪っかをもう1回通し、真横に引き締められた</span>
+            </div>
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <span class="check-box"></span>
+              <span class="check-text">STEP 10：輪っかと紐先の形が左右対称・水平に整っている</span>
+            </div>
+          </div>
+          <div class="checklist-complete-banner" id="checklist-complete-banner">
+            <span>ALL CHECKS PASSED — ベルルッティ・ノットの習得が完了しました！</span>
+            <span style="color:var(--gold);letter-spacing:0.12em;">100% COMPLETE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       7. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-info">
+        <div>
+          <span class="meta-label">COURSE</span>
+          <div style="font-weight:900;font-size:0.9rem;">メディアデザイン論 2026</div>
+        </div>
+        <div>
+          <span class="meta-label">THEME</span>
+          <div style="font-weight:900;font-size:0.9rem;">THEME F / ベルルッティ・ノット</div>
+        </div>
+        <div>
+          <span class="meta-label">AUTHOR</span>
+          <div style="font-weight:900;font-size:0.9rem;">25C0089 原口由</div>
+        </div>
+      </div>
+      <a href="#top" class="footer-top-btn">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       CORE INTERACTIVE SCRIPT (SELF-CHECKLIST PROGRESS)
+       ====================================================================== -->
+  <script>
+    function initChecklist() {
+      const container = document.getElementById('checklist-items');
+      const percentEl = document.getElementById('checklist-percent');
+      const fillEl = document.getElementById('checklist-progress-fill');
+      const ariaEl = document.getElementById('progress-bar-aria');
+      const bannerEl = document.getElementById('checklist-complete-banner');
+      if (!container) return;
+
+      const updateProgress = () => {
+        const rows = container.querySelectorAll('.check-row');
+        const total = rows.length;
+        const checked = container.querySelectorAll('.check-row.checked').length;
+        const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+        if (percentEl) percentEl.textContent = pct + '%';
+        if (fillEl) fillEl.style.width = pct + '%';
+        if (ariaEl) ariaEl.setAttribute('aria-valuenow', String(pct));
+        if (bannerEl) bannerEl.classList.toggle('visible', pct === 100 && total > 0);
+      };
+
+      const toggleRow = (row) => {
+        row.classList.toggle('checked');
+        const isChecked = row.classList.contains('checked');
+        row.setAttribute('aria-checked', String(isChecked));
+        const box = row.querySelector('.check-box');
+        if (box) box.textContent = isChecked ? '✓' : '';
+        updateProgress();
+      };
+
+      container.addEventListener('click', (e) => {
+        const row = e.target.closest('.check-row');
+        if (row) toggleRow(row);
+      });
+
+      container.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          const row = e.target.closest('.check-row');
+          if (row) {
+            e.preventDefault();
+            toggleRow(row);
+          }
+        }
+      });
+
+      updateProgress();
+    }
+
+    document.addEventListener('DOMContentLoaded', initChecklist);
+  </script>
+</body>
+</html>
